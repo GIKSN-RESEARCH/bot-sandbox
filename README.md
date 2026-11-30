@@ -16,3 +16,5 @@ cargo deny check
 ```
 
 Use a consenting test account for contributor policy scenarios. Org admins are exempt from the Rust linked-issue rule, so an admin PR cannot prove the missing-issue rejection. Keep destructive protection and label tests in this repository.
+
+See [live acceptance](ACCEPTANCE.md) for the operator commands and the evidence required for each Phase 1 fixture.
