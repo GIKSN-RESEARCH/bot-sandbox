@@ -1,4 +1,4 @@
-//! Synthetic acceptance fixture for governance checks.
+//! Synthetic CPU-only fixture for governance checks.
 
 /// Returns the fixed fixture value.
 pub fn fixture() -> u8 {

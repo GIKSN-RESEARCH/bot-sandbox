@@ -1,6 +1,6 @@
 # RFC 9901: Acceptance fixture
 
-- Status: Accepted
+- Status: Draft
 
 ## Summary
 A synthetic governance check.
