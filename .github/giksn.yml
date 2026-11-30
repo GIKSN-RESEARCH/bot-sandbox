@@ -2,9 +2,11 @@ version: 1
 profile: rust
 dry_run: false
 policy:
+  maintainer_issue_exemption: bootstrap
   gpu_paths: [crates/kernels/**]
 unsafe:
   allowed_crates: [kernels]
 areas:
   core: [crates/core/**]
   kernels: [crates/kernels/**]
+bootstrap: []
