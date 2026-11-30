@@ -15,6 +15,6 @@ cargo +1.85.0 test --workspace --locked
 cargo deny check
 ```
 
-Use a consenting test account for contributor policy scenarios. Org admins are exempt from the Rust linked-issue rule, so an admin PR cannot prove the missing-issue rejection. Keep destructive protection and label tests in this repository.
+The sandbox requires an assigned issue for maintainer and contributor PRs. The Phase 1 acceptance runner supports the approved single-account test and a consenting separate fork author. Keep destructive protection and label tests in this repository.
 
 See [live acceptance](ACCEPTANCE.md) for the operator commands and the evidence required for each Phase 1 fixture.

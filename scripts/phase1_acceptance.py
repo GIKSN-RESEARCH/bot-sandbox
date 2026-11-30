@@ -21,8 +21,8 @@ META = "metadata / "
 VALID = "validation / "
 TITLE = "test: exercise Phase 1 governance checks"
 TESTING = "## How it was tested\n\nSynthetic governance fixture. The expected failures are checked against the Actions job results.\n"
-RFC = """# RFC 9901: Acceptance fixture\n\n- Status: Accepted\n\n## Summary\nA synthetic governance check.\n## Motivation\nExercise RFC validation.\n## Design\nUse a disposable draft.\n## Alternatives\nUnit fixtures.\n## How it will be verified\nCheck the live research job.\n## Open questions\nNone.\n"""
-RFC_PATH = "rfcs/9901-phase-one-acceptance.md"
+RFP = """# RFP 9901: Acceptance fixture\n\n- Status: Accepted\n\n## Summary\nA synthetic governance check.\n## Motivation\nExercise Request for Proposal (RFP) validation.\n## Design\nUse a disposable draft.\n## Alternatives\nUnit fixtures.\n## How it will be verified\nCheck the live research job.\n## Open questions\nNone.\n"""
+RFP_PATH = "rfps/9901-phase-one-acceptance.md"
 KERNEL_PATH = "crates/kernels/src/lib.rs"
 
 
@@ -192,7 +192,7 @@ def require_actor():
 
 
 def start():
-    if state and opt.maintainer_probe != (state["mode"] == "maintainer-probe"):
+    if state and opt.same_account != (state["mode"] == "single-account"):
         raise SystemExit("Use the same test mode as the existing run")
     if state and "pr" in state:
         print("Existing fixture PR", state["pr"])
@@ -204,11 +204,11 @@ def start():
         if actor == "SiddharthManjul"
         else None
     )
-    if actor.casefold() == "siddharthmanjul" and not opt.maintainer_probe:
+    if actor.casefold() == "siddharthmanjul" and not opt.same_account:
         raise SystemExit(
-            "Use the second test identity for acceptance. --maintainer-probe allows an explicitly marked supplemental run."
+            "Use the second test identity for acceptance. --same-account uses the sandbox’s stricter linked-issue rule for the approved single-account test."
         )
-    fork = REPO if role == "admin" and opt.maintainer_probe else actor + "/bot-sandbox"
+    fork = REPO if role == "admin" and opt.same_account else actor + "/bot-sandbox"
     if (
         fork != REPO
         and repo_api(fork, "").get("parent", {}).get("full_name", "").lower() != REPO.lower()
@@ -224,7 +224,7 @@ def start():
             tag="phase1-fixture-" + stamp,
             branches=[],
             base=initial,
-            mode="maintainer-probe" if opt.maintainer_probe else "second-account",
+            mode="single-account" if opt.same_account else "second-account",
         )
         save()
     require_actor()
@@ -252,7 +252,7 @@ def start():
         commit = fixture_commit(
             state["tag"],
             initial,
-            {KERNEL_PATH: kernel, RFC_PATH: RFC},
+            {KERNEL_PATH: kernel, RFP_PATH: RFP},
             "test: add synthetic policy and research fixtures",
             True,
         )
@@ -292,9 +292,9 @@ def repair():
         state["negative_sha"],
         {
             KERNEL_PATH: kernel,
-            RFC_PATH: RFC.replace("Status: Accepted", "Status: Draft"),
+            RFP_PATH: RFP.replace("Status: Accepted", "Status: Draft"),
         },
-        "test: restore kernel fixture and mark RFC draft",
+        "test: restore kernel fixture and mark RFP draft",
         True,
     )
     save()
@@ -358,11 +358,7 @@ def main():
                 META + "policy": "FAILURE",
                 META + "title": "SUCCESS",
             },
-            (
-                ["Link an issue assigned to you", "GPU results"]
-                if state["mode"] == "second-account"
-                else ["GPU results"]
-            ),
+            ["Link an issue assigned to you", "GPU results"],
             "negative",
         )
         return
@@ -490,9 +486,9 @@ parser.add_argument(
     "--label-run", help="Completed live label sync run for the interim identity check"
 )
 parser.add_argument(
-    "--maintainer-probe",
+    "--same-account",
     action="store_true",
-    help="Mark supplemental single-identity evidence explicitly. The maintainer probe verifies GPU policy and skips its contributor-only S4 assertion.",
+    help="Use the maintainer identity under the approved sandbox-only linked-issue rule. Both the missing-issue and GPU assertions still apply.",
 )
 opt = parser.parse_args()
 state = json.loads(opt.state.read_text()) if opt.state.exists() else {}

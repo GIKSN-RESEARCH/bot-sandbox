@@ -8,10 +8,10 @@ Run the following steps on a bot release. The maintainer first runs `python3 scr
 
 | Operator | Command | What it does |
 | --- | --- | --- |
-| Contributor | `start` | Opens an issue and an unlinked signed PR that changes the synthetic kernel and marks an RFC Accepted without a decision |
+| Contributor | `start` | Opens an issue and an unlinked signed PR that changes the synthetic kernel and marks a Request for Proposal (RFP) Accepted without a decision |
 | Maintainer | `verify-negative` | Requires failed policy and research checks, a successful DCO check, the missing Decision diagnostic and one bot comment naming both the issue fix and GPU evidence fix. Covers S4, S6 and S13 |
 | Maintainer | `assign` | Assigns the fixture issue to its contributor |
-| Contributor | `repair` | Links the assigned issue, marks the RFC Draft and restores the synthetic kernel to its base content |
+| Contributor | `repair` | Links the assigned issue, marks the RFP Draft and restores the synthetic kernel to its base content |
 | Maintainer | `verify-repair` | Requires successful checks on the new head and verifies that the original bot comment was updated in place |
 | Contributor | `unsigned` | Opens a second draft containing an unsigned commit |
 | Maintainer | `verify-unsigned` | Requires DCO failure and the sign-off recovery command in the bot comment. Covers S5 |
@@ -20,4 +20,4 @@ Run the following steps on a bot release. The maintainer first runs `python3 scr
 | Maintainer | `verify-identity --label-run RUN_ID` | Reads successful validation, metadata and label job logs and requires repository workflow token identity. Use a completed `governance-labels` run from this sandbox. Covers the PR side of S21 alongside the live label scenario |
 | Maintainer | `close` | Closes the three fixture PRs and tracking issue after the assertions pass. The state file retains the public evidence links |
 
-A maintainer may run `start --maintainer-probe` on the upstream sandbox to diagnose the GPU, RFC and DCO checks. The resulting state is marked `maintainer-probe`. The separate-account S4 gate stays pending. Use the [central rollout runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) for direct-push refusal, merge queue proof and label recovery.
+For the approved single-account run, the maintainer uses `start --same-account` on the upstream sandbox. Its local policy requires an assigned issue for the maintainer as well. The runner labels this evidence `single-account` and checks the same issue, sign-off, GPU and RFP outcomes. Independent fork-author verification is deferred. Use the [central rollout runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) for direct-push refusal, merge queue proof and label recovery.
