@@ -16,3 +16,13 @@ cargo deny check
 ```
 
 Use a consenting test account for contributor policy scenarios. Org admins are exempt from the Rust linked-issue rule, so an admin PR cannot prove the missing-issue rejection. Keep destructive protection and label tests in this repository.
+
+## Verify label restoration
+
+Use a recent GitHub CLI that returns the run URL for `gh workflow run`. From a maintainer account, run this while `main` is stable and sandbox writers are enabled.
+
+```sh
+python3 scripts/acceptance/label_restoration.py --apply --evidence-dir /tmp/giksn-s14-run
+```
+
+The fixture applies the label sync, creates a synthetic issue with `documentation` and checks that `area/kernels` is unused before deleting that definition. It verifies the bot reports and restores the definition with matching fields. A second run checks that the same drift issue drops the resolved difference and the sentinel issue keeps its label. Four GitHub default labels remain available for manual review. The script records run IDs and before/after evidence in the chosen directory. Use a new directory for each independent run. Reuse the same directory to resume an interrupted run.
