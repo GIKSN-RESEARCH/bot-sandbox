@@ -1,5 +1,18 @@
 # Governance bot sandbox
 
-Public synthetic fixtures for GIKSN Research governance automation. This repository is used to test contributor checks, guarded metadata changes and repository controls before production rollout.
+Public synthetic fixtures for GIKSN Research governance automation. No customer data, credentials or private research belongs here.
 
-No customer data, credentials or private research belongs here. Foundation code and workflows will arrive through a pull request.
+The `core` and `kernels` crates contain CPU-only fixture functions. They are not implementations of the research projects. The `kernels` directory exists to exercise GPU evidence and unsafe scope policy. Hosted CI never enables a GPU feature or executes GPU code.
+
+The foundation callers will use an immutable central commit. All metadata and label writers default to dry run. Settings, rulesets and label definitions still require maintainer rollout. Follow the [Phase 1 runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) and record live scenario evidence before production rollout.
+
+```bash
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
+cargo +1.85.0 test --workspace --locked
+cargo deny check
+```
+
+Use a consenting test account for contributor policy scenarios. Org admins are exempt from the Rust linked-issue rule, so an admin PR cannot prove the missing-issue rejection. Keep destructive protection and label tests in this repository.
