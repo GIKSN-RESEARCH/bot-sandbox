@@ -19,6 +19,8 @@ For contributor policy tests, use an issue assigned to the PR author. The sandbo
 
 While the organization has one maintainer, sandbox PRs can enter the merge queue without a second approval. Required checks and conversation resolution still apply. Restore independent review when a second maintainer joins. Run destructive protection and label tests only in this synthetic repository.
 
+The [live acceptance guide](ACCEPTANCE.md) covers the single-account test, the separate fork-author scenario and the evidence required for each fixture.
+
 ## Verify label restoration
 
 Use a recent GitHub CLI that returns the run URL for `gh workflow run`. From a maintainer account, run this while `main` is stable and sandbox writers are enabled.
