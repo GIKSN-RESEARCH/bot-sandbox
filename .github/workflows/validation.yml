@@ -9,7 +9,7 @@ permissions:
   issues: read
 jobs:
   validation:
-    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-validation.yml@9a7f24473b65bf99146fb590a9af1dd61767313c
+    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-validation.yml@7d5512e1a6307abd29d199bb2f2bd82537e7600f
     with:
-      bot-ref: 9a7f24473b65bf99146fb590a9af1dd61767313c
+      bot-ref: 7d5512e1a6307abd29d199bb2f2bd82537e7600f
       profile: rust
