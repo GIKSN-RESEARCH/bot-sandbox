@@ -46,17 +46,23 @@ try:
 except subprocess.CalledProcessError:
     print("Foundation not present on main or read permission unavailable")
     raise SystemExit(2)
-print(
-    "Sandbox App ID variable",
-    get(
-        "actions/variables?per_page=100",
-        '[.variables[].name] | index("GIKSN_BOT_APP_ID") != null',
-    ),
-)
-print(
-    "Sandbox App key secret",
-    get(
-        "actions/secrets?per_page=100",
-        '[.secrets[].name] | index("GIKSN_BOT_APP_PRIVATE_KEY") != null',
-    ),
-)
+# Use each named lookup through the repository views. Never print a variable value.
+# A full org-level credentials inventory is unnecessary for this repository test.
+for location in ("", "organization-"):
+    for kind, name in (("variables", "GIKSN_BOT_APP_ID"), ("secrets", "GIKSN_BOT_APP_PRIVATE_KEY")):
+        key = "variable" if kind == "variables" else "secret"
+        endpoint = f"repos/{REPO}/actions/{location}{kind}?per_page=100"
+        pages = subprocess.check_output(
+            [
+                "gh",
+                "api",
+                "--paginate",
+                endpoint,
+                "-q",
+                f'.{kind}[] | select(.name == "{name}") | .name',
+            ],
+            text=True,
+        ).strip()
+        print(location + key, name, "present" if pages else "absent")
+        if pages:
+            raise SystemExit("S21 requires this setting to be absent")
