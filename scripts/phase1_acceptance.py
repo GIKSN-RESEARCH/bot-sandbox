@@ -87,13 +87,13 @@ def fixture_commit(branch, parent, files, message, signed):
     return commit
 
 
-def create_pr(branch, body):
+def create_pr(branch, body, title=TITLE):
     head = state["actor"] + ":" + branch if state["fork"] != REPO else branch
     return repo_api(
         REPO,
         "pulls",
         "POST",
-        {"title": TITLE, "head": head, "base": "main", "body": body, "draft": True},
+        {"title": title, "head": head, "base": "main", "body": body, "draft": True},
     )["number"]
 
 
@@ -258,7 +258,7 @@ def start():
         )
         state["negative_sha"] = commit
         save()
-    state["pr"] = create_pr(state["tag"], TESTING)
+    state["pr"] = create_pr(state["tag"], TESTING, title="rfp: validate the synthetic proposal decision")
     save()
     print(json.dumps(state, indent=2))
 
