@@ -1,5 +1,6 @@
 version: 1
 profile: rust
+dry_run: false
 policy:
   gpu_paths: [crates/kernels/**]
 unsafe:

@@ -1,6 +1,11 @@
 name: governance-labels
 on:
   workflow_dispatch:
+    inputs:
+      apply:
+        description: Apply label definitions and update the drift report
+        type: boolean
+        default: false
   schedule:
     - cron: '17 4 * * 1'
 permissions:
@@ -12,6 +17,6 @@ jobs:
     uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-labels.yml@27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
     with:
       bot-ref: 27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
-      dry-run: true
+      dry-run: ${{ github.event_name == 'workflow_dispatch' && !inputs.apply }}
     secrets:
       GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}
