@@ -13,6 +13,6 @@ jobs:
     uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-metadata.yml@27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
     with:
       bot-ref: 27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
-      dry-run: true
+      dry-run: false
     secrets:
       GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}

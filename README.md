@@ -4,7 +4,7 @@ Public synthetic fixtures for GIKSN Research governance automation. No customer 
 
 The `core` and `kernels` crates contain CPU-only fixture functions. They are not implementations of the research projects. The `kernels` directory exists to exercise GPU evidence and unsafe scope policy. Hosted CI never enables a GPU feature or executes GPU code.
 
-The foundation callers will use an immutable central commit. All metadata and label writers default to dry run. Settings, rulesets and label definitions still require maintainer rollout. Follow the [Phase 1 runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) and record live scenario evidence before production rollout.
+The foundation callers will use an immutable central commit. Metadata guidance and scheduled label sync use the repository workflow token. A manual label sync previews its changes by default. To apply them, set `apply` to true. Follow the [Phase 1 runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) and record live scenario evidence before production rollout.
 
 ```bash
 cargo fmt --all --check
