@@ -77,7 +77,7 @@ jobs:
         with:
           toolchain: 1.85.0
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo test --workspace --locked
+      - run: cargo +1.85.0 test --workspace --locked
   deny:
     name: deny
     runs-on: ubuntu-latest
