@@ -10,9 +10,9 @@ permissions:
   issues: write
 jobs:
   metadata:
-    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-metadata.yml@05d56bc49349ac4f71ad9029ab8cd5f0eb21b14c
+    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-metadata.yml@5b28c71ae303547156c96152360194b62b77b504
     with:
-      bot-ref: 05d56bc49349ac4f71ad9029ab8cd5f0eb21b14c
+      bot-ref: 5b28c71ae303547156c96152360194b62b77b504
       dry-run: true
     secrets:
       GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}
