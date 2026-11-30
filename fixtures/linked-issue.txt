@@ -1,0 +1,1 @@
+Only this synthetic file changes in the sandbox linked-issue acceptance probe.
