@@ -14,9 +14,9 @@ permissions:
   issues: write
 jobs:
   labels:
-    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-labels.yml@0a13211ecdaabee52556973e5410be177cf08f72
+    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-labels.yml@9a7f24473b65bf99146fb590a9af1dd61767313c
     with:
-      bot-ref: 0a13211ecdaabee52556973e5410be177cf08f72
+      bot-ref: 9a7f24473b65bf99146fb590a9af1dd61767313c
       dry-run: ${{ github.event_name == 'workflow_dispatch' && !inputs.apply }}
     secrets:
       GIKSN_BOT_APP_PRIVATE_KEY: ${{ secrets.GIKSN_BOT_APP_PRIVATE_KEY }}
