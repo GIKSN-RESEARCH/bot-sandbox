@@ -4,7 +4,7 @@ Public synthetic fixtures for GIKSN Research governance automation. No customer 
 
 The `core` and `kernels` crates contain CPU-only fixture functions. They are not implementations of the research projects. The `kernels` directory exists to exercise GPU evidence and unsafe scope policy. Hosted CI never enables a GPU feature or executes GPU code.
 
-The foundation callers will use an immutable central commit. Metadata guidance and scheduled label sync use the repository workflow token. A manual label sync previews its changes by default. To apply them, set `apply` to true. Follow the [Phase 1 runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) and record live scenario evidence before production rollout.
+The metadata, label sync and validation workflows use the same immutable commit from the organization’s governance repository. Metadata guidance and scheduled label sync use the repository workflow token. A manual label sync previews its changes by default. To apply them, set `apply` to true. Follow the [Phase 1 runbook](https://github.com/GIKSN-RESEARCH/.github/blob/main/docs/governance/phase-1-runbook.md) and record live scenario evidence before production rollout.
 
 ```bash
 cargo fmt --all --check
@@ -15,9 +15,11 @@ cargo +1.85.0 test --workspace --locked
 cargo deny check
 ```
 
-The sandbox requires an assigned issue for maintainer and contributor PRs. The Phase 1 acceptance runner supports the approved single-account test and a consenting separate fork author. Keep destructive protection and label tests in this repository.
+For contributor policy tests, use an issue assigned to the PR author. The sandbox applies the linked-issue check to maintainers and has no bootstrap exemptions. To test rejection, open a disposable draft PR without an assigned issue.
 
-See [live acceptance](ACCEPTANCE.md) for the operator commands and the evidence required for each Phase 1 fixture.
+While the organization has one maintainer, sandbox PRs can enter the merge queue without a second approval. Required checks and conversation resolution still apply. Restore independent review when a second maintainer joins. Run destructive protection and label tests only in this synthetic repository.
+
+The [live acceptance guide](ACCEPTANCE.md) covers the single-account test, the separate fork-author scenario and the evidence required for each fixture.
 
 ## Verify label restoration
 
