@@ -1,0 +1,15 @@
+name: governance-validation
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  validation:
+    uses: GIKSN-RESEARCH/.github/.github/workflows/reusable-validation.yml@27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
+    with:
+      bot-ref: 27bc6670b88ec5bafe1e2d62c53eeb072c6ed480
+      profile: rust
